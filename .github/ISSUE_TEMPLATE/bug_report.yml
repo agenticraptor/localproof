@@ -1,0 +1,56 @@
+name: Bug report
+description: Report a problem with localproof
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: Thanks for filing a bug! Please fill out the details below so we can reproduce it.
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: Output of `localproof version`
+      placeholder: localproof 0.1.0 (commit abc1234, built ...)
+    validations:
+      required: true
+  - type: dropdown
+    id: os
+    attributes:
+      label: Operating system
+      options:
+        - macOS
+        - Linux
+        - Windows
+        - Other
+    validations:
+      required: true
+  - type: dropdown
+    id: mode
+    attributes:
+      label: Mode
+      description: Which enforcement mode were you using?
+      options:
+        - block (default)
+        - observe
+        - isolate (Linux netns)
+    validations:
+      required: true
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: A clear description of the bug, including the exact `localproof run -- ...` command.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect to happen?
+    validations:
+      required: true
+  - type: textarea
+    id: doctor
+    attributes:
+      label: Output of `localproof doctor`
+      description: This helps us understand platform capabilities on your machine.
+      render: shell
