@@ -28,3 +28,6 @@ coverage.html
 *.key
 localproof-receipt.json
 *.receipt.json
+
+# Local helper shell scripts (not part of the published project)
+/*.sh

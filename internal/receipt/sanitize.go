@@ -1,6 +1,7 @@
 package receipt
 
 import (
+	"fmt"
 	"strings"
 	"unicode/utf8"
 )
@@ -28,10 +29,10 @@ func SafeString(s string, max int) string {
 		} else if isUnsafeRune(r) {
 			continue
 		}
-		b.WriteRune(r)
+		fmt.Fprintf(&b, "%c", r)
 		count++
 		if count >= max {
-			b.WriteString("…")
+			fmt.Fprint(&b, "…")
 			break
 		}
 	}

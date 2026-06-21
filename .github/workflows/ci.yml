@@ -57,4 +57,5 @@ jobs:
       - name: golangci-lint
         uses: golangci/golangci-lint-action@v6
         with:
-          version: latest
+          # Pin to v1.x: .golangci.yml is v1 config (no top-level `version:` key); `latest` would install v2 and fail.
+          version: v1.64.8
